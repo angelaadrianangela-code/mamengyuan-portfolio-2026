@@ -348,5 +348,90 @@ export const projects = [
       }
     ],
     "accent": "#d7ff59"
+  },
+  {
+    "index": "07",
+    "title": "SKICAT产品图册",
+    "image": "/assets/works-202612/07-cover.webp",
+    "width": 2421,
+    "height": 1654,
+    "tiles": [
+      {
+        "src": "/assets/works-202612/07-page-01.webp",
+        "width": 2526,
+        "height": 1786
+      },
+      {
+        "src": "/assets/works-202612/07-page-02.webp",
+        "width": 2526,
+        "height": 1786
+      },
+      {
+        "src": "/assets/works-202612/07-page-03.webp",
+        "width": 2526,
+        "height": 1786
+      },
+      {
+        "src": "/assets/works-202612/07-page-04.webp",
+        "width": 2526,
+        "height": 1786
+      },
+      {
+        "src": "/assets/works-202612/07-page-05.webp",
+        "width": 2526,
+        "height": 1786
+      }
+    ],
+    "accent": "#d7ff59"
+  },
+  {
+    "index": "08",
+    "title": "蓝牙耳机电商图",
+    "image": "/assets/works-202612/08-cover.webp",
+    "width": 2000,
+    "height": 3000,
+    "tiles": [
+      {
+        "src": "/assets/works-202612/08-page-01.webp",
+        "width": 2250,
+        "height": 2250
+      },
+      {
+        "src": "/assets/works-202612/08-page-02.webp",
+        "width": 2250,
+        "height": 2250
+      },
+      {
+        "src": "/assets/works-202612/08-page-03.webp",
+        "width": 2250,
+        "height": 2250
+      },
+      {
+        "src": "/assets/works-202612/08-page-04.webp",
+        "width": 2254,
+        "height": 4428
+      },
+      {
+        "src": "/assets/works-202612/08-page-05.webp",
+        "width": 2250,
+        "height": 3482
+      },
+      {
+        "src": "/assets/works-202612/08-page-06.webp",
+        "width": 2254,
+        "height": 3378
+      },
+      {
+        "src": "/assets/works-202612/08-page-07.webp",
+        "width": 2254,
+        "height": 1731
+      },
+      {
+        "src": "/assets/works-202612/08-page-08.webp",
+        "width": 2254,
+        "height": 2860
+      }
+    ],
+    "accent": "#d7ff59"
   }
 ];

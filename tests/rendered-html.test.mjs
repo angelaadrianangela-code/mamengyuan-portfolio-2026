@@ -168,7 +168,7 @@ test("renders the redesigned awards without removed resume sections", async () =
   assert.match(html, /省级优秀奖/);
 });
 
-test("renders all six artworks in upload order", async () => {
+test("renders all eight artworks in upload order", async () => {
   const html = await (await render()).text();
   const expected = [
     "「认养一头牛&amp;盒马鲜生」联名视觉KV",
@@ -177,6 +177,8 @@ test("renders all six artworks in upload order", async () => {
     "「MOMO PET」PupPy Day节日KV",
     "「山西非遗黎侯虎」文创设计",
     "「拾光」临期食品APP",
+    "SKICAT产品图册",
+    "蓝牙耳机电商图",
   ];
   let previous = -1;
   for (const title of expected) {
@@ -184,9 +186,24 @@ test("renders all six artworks in upload order", async () => {
     assert.ok(at > previous, title);
     previous = at;
   }
-  assert.match(html, /精选作品<sup>06<\/sup>/);
-  assert.equal((html.match(/class="projectCard"/g) || []).length, 6);
+  assert.match(html, /精选作品<sup>08<\/sup>/);
+  assert.equal((html.match(/class="projectCard"/g) || []).length, 8);
   assert.doesNotMatch(html, /精选项目|拾光 SHIGUANG|兰也 LANYE|幻唐志/);
+});
+
+test("includes every page from the two appended PDF works", async () => {
+  const source = await readFile(new URL("../app/artworks.ts", import.meta.url), "utf8");
+  const works = JSON.parse(source.replace(/^export const projects = /, "").trim().replace(/;$/, ""));
+  for (const [index, title, pages] of [[6, "SKICAT产品图册", 5], [7, "蓝牙耳机电商图", 8]]) {
+    const work = works[index];
+    assert.equal(work.title, title);
+    assert.equal(work.tiles.length, pages);
+    for (const page of work.tiles) {
+      const asset = await stat(new URL(`../public${page.src}`, import.meta.url));
+      assert.ok(asset.size > 0 && asset.size < 25 * 1024 * 1024);
+      assert.ok(page.width > 2000 && page.height > 0);
+    }
+  }
 });
 
 test("starts mobile awards collapsed with an accessible disclosure control", async () => {
@@ -204,10 +221,10 @@ test("preserves the footer message with explicit mobile line boundaries", async 
   assert.match(html, /<em>VIVID\.<\/em>/);
 });
 
-test("loads all six supplied covers at their native proportions", async () => {
+test("loads all eight supplied covers at their native proportions", async () => {
   const html = await (await render()).text();
-  for (let i = 1; i <= 6; i++) {
-    const path = `/assets/works-202611/0${i}-cover.webp`;
+  for (let i = 1; i <= 8; i++) {
+    const path = `/assets/works-${i <= 6 ? "202611" : "202612"}/0${i}-cover.webp`;
     assert.ok(html.includes(path));
     assert.ok((await stat(new URL(`../public${path}`, import.meta.url))).size > 0);
   }
