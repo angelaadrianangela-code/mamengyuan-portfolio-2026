@@ -56,19 +56,6 @@ export default function Home() {
   }, []);
 
   useLayoutEffect(() => {
-    const cards = [...document.querySelectorAll<HTMLElement>(".artworkGrid .projectCard")];
-    const update = () => cards.forEach((card) => {
-      const height = [...card.children].reduce((sum, child) => sum + child.getBoundingClientRect().height, 0);
-      card.style.gridRowEnd = `span ${Math.ceil((height + 8) / 4)}`;
-      card.parentElement?.setAttribute("data-masonry", "true");
-    });
-    const observer = new ResizeObserver(update);
-    cards.forEach((card) => [...card.children].forEach((child) => observer.observe(child)));
-    update();
-    return () => observer.disconnect();
-  }, []);
-
-  useLayoutEffect(() => {
     const previousScrollRestoration = window.history.scrollRestoration;
     window.history.scrollRestoration = "manual";
 
@@ -497,7 +484,7 @@ export default function Home() {
                 aria-label={`浏览 ${project.title} 项目详情`}
                 data-reveal
               >
-                <div className={`projectMedia artworkMedia${project.index === "08" ? " artworkMediaLandscape" : ""}`}>
+                <div className="projectMedia artworkMedia">
                   <img
                     src={project.image}
                     alt={`${project.title} 项目展示`}
@@ -510,7 +497,6 @@ export default function Home() {
                 </div>
                 <div className="projectInfo">
                   <h3>{project.title}</h3>
-                  <span aria-hidden="true">↗</span>
                 </div>
               </article>
             ))}

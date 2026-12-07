@@ -269,7 +269,11 @@ test("does not render the replaced project covers", async () => {
 
 test("uses uncropped responsive artwork covers", async () => {
   const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
-  assert.match(css, /artworkMedia img[^}]*height: auto/);
+  const html = await (await render()).text();
+  assert.equal((html.match(/class="projectMedia artworkMedia"/g) ?? []).length, 8);
+  assert.doesNotMatch(html, /class="projectInfo">[^]*?<\/h3>\s*<span aria-hidden="true">↗<\/span>/);
+  assert.match(css, /nth-child\(n\+5\) \.artworkMedia[^}]*aspect-ratio: 3988 \/ 2485/);
+  assert.match(css, /artworkMedia img[^}]*height: 100%/);
   assert.match(css, /artworkMedia img[^}]*object-fit: contain/);
 });
 
