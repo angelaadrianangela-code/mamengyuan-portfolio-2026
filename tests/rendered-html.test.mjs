@@ -267,7 +267,7 @@ test("does not render the replaced project covers", async () => {
   assert.doesNotMatch(html, /project-lanye-cover|project-ui.webp|project-skicat.webp/);
 });
 
-test("uses uncropped responsive artwork covers", async () => {
+test("fits covers without cropping except for the full-bleed SKICAT preview", async () => {
   const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
   const html = await (await render()).text();
   assert.equal((html.match(/class="projectMedia artworkMedia"/g) ?? []).length, 8);
@@ -275,6 +275,7 @@ test("uses uncropped responsive artwork covers", async () => {
   assert.match(css, /nth-child\(n\+5\) \.artworkMedia[^}]*aspect-ratio: 3988 \/ 2485/);
   assert.match(css, /artworkMedia img[^}]*height: 100%/);
   assert.match(css, /artworkMedia img[^}]*object-fit: contain/);
+  assert.match(css, /nth-child\(7\) \.artworkMedia img[^}]*object-fit: cover; object-position: center/);
 });
 
 test("removes the campus media center experience", async () => {

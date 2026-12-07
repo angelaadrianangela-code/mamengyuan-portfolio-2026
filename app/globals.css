@@ -2027,6 +2027,7 @@ body {
 .artworkGrid .projectCard:nth-child(7) .artworkMedia { background: #202530; }
 .artworkGrid .artworkMedia::after { display: none; }
 .artworkGrid .artworkMedia img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.artworkGrid .projectCard:nth-child(7) .artworkMedia img { object-fit: cover; object-position: center; }
 .artworkGrid .projectCard:hover .artworkMedia img { transform: none; filter: none; }
 .artworkGrid .artworkMedia { transition: transform 0.4s cubic-bezier(0.2, 0.75, 0.25, 1); transform-origin: center; }
 @media (hover: hover) and (pointer: fine) {
