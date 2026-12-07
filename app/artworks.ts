@@ -352,9 +352,9 @@ export const projects = [
   {
     "index": "07",
     "title": "SKICAT产品图册",
-    "image": "/assets/works-202612/07-cover.webp",
-    "width": 2421,
-    "height": 1654,
+    "image": "/assets/works-202612/07-cover-mountain.png",
+    "width": 5760,
+    "height": 3240,
     "tiles": [
       {
         "src": "/assets/works-202612/07-page-01.webp",

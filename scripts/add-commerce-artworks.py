@@ -1,6 +1,7 @@
 """Append PDF works as lossless, high-resolution page images for the site reader."""
 from pathlib import Path
 import json
+from shutil import copyfile
 import pymupdf
 from PIL import Image
 
@@ -10,13 +11,17 @@ works = json.loads(manifest.read_text(encoding='utf-8').removeprefix('export con
 out = root / 'public/assets/works-202612'
 out.mkdir(parents=True, exist_ok=True)
 sources = [
-    ('SKICAT产品图册', 'C:/Users/Lenovo/Desktop/作品集/大三下/爆炸贴/画板 12.png'),
+    ('SKICAT产品图册', 'C:/Users/Lenovo/Desktop/作品集/大三下/爆炸贴/SKICAT品牌VI方案_01.png'),
     ('蓝牙耳机电商图', 'C:/Users/Lenovo/Desktop/电商测试题/试稿/测试一.png'),
 ]
 for index, (title, cover_source) in enumerate(sources, 7):
     cover = Image.open(cover_source).convert('RGB')
-    cover_name = f'{index:02}-cover.webp'
-    cover.save(out / cover_name, 'WEBP', lossless=True, method=4)
+    if index == 7:
+        cover_name = '07-cover-mountain.png'
+        copyfile(cover_source, out / cover_name)
+    else:
+        cover_name = f'{index:02}-cover.webp'
+        cover.save(out / cover_name, 'WEBP', lossless=True, method=4)
     pdf = pymupdf.open(Path('C:/Users/Lenovo/Desktop/新建文件夹/电商视觉向') / f'{title}.pdf')
     tiles = []
     for n, page in enumerate(pdf, 1):

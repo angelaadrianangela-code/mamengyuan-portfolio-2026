@@ -224,7 +224,7 @@ test("preserves the footer message with explicit mobile line boundaries", async 
 test("loads all eight supplied covers at their native proportions", async () => {
   const html = await (await render()).text();
   for (let i = 1; i <= 8; i++) {
-    const path = `/assets/works-${i <= 6 ? "202611" : "202612"}/0${i}-cover.webp`;
+    const path = i === 7 ? "/assets/works-202612/07-cover-mountain.png" : `/assets/works-${i <= 6 ? "202611" : "202612"}/0${i}-cover.webp`;
     assert.ok(html.includes(path));
     assert.ok((await stat(new URL(`../public${path}`, import.meta.url))).size > 0);
   }
