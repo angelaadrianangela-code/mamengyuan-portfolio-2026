@@ -2025,6 +2025,8 @@ body {
 .artworkGrid .artworkMedia { aspect-ratio: auto; border-radius: 8px; overflow: visible; clip-path: none; box-shadow: none; }
 .artworkGrid .artworkMedia::after { display: none; }
 .artworkGrid .artworkMedia img { display: block; width: 100%; height: auto; object-fit: contain; border-radius: 8px; }
+.artworkGrid .artworkMedia.artworkMediaLandscape { aspect-ratio: 16 / 9; background: #101111; }
+.artworkGrid .artworkMediaLandscape img { width: 100%; height: 100%; object-fit: contain; }
 .artworkGrid .projectCard:hover .artworkMedia img { transform: none; filter: none; }
 .artworkGrid .artworkMedia { transition: transform 0.4s cubic-bezier(0.2, 0.75, 0.25, 1); transform-origin: center; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

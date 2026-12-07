@@ -497,7 +497,7 @@ export default function Home() {
                 aria-label={`浏览 ${project.title} 项目详情`}
                 data-reveal
               >
-                <div className="projectMedia artworkMedia">
+                <div className={`projectMedia artworkMedia${project.index === "08" ? " artworkMediaLandscape" : ""}`}>
                   <img
                     src={project.image}
                     alt={`${project.title} 项目展示`}
